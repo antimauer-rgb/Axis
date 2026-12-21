@@ -58,15 +58,26 @@ jobs:
       - name: Wyłącz podpisywanie (ipa bez podpisu – do sideloadingu)
         working-directory: src-tauri/gen/apple
         run: |
+          set -x
+          ls -la
+          command -v xcodegen >/dev/null || brew install xcodegen
+          python3 -m pip install --break-system-packages pyyaml || python3 -m pip install pyyaml
           python3 - <<'PY'
-          import re
+          import yaml
           p = "project.yml"
-          s = open(p).read()
-          s = re.sub(r"^\s*DEVELOPMENT_TEAM:.*\n", "", s, flags=re.M)
-          if "CODE_SIGNING_ALLOWED" not in s:
-              s = s.replace("settings:\n", "settings:\n  base:\n    CODE_SIGNING_ALLOWED: \"NO\"\n    CODE_SIGNING_REQUIRED: \"NO\"\n    CODE_SIGN_IDENTITY: \"\"\n", 1) if "base:" not in s.split("settings:",1)[1][:40] else s.replace("base:\n", "base:\n    CODE_SIGNING_ALLOWED: \"NO\"\n    CODE_SIGNING_REQUIRED: \"NO\"\n    CODE_SIGN_IDENTITY: \"\"\n", 1)
-          open(p, "w").write(s)
+          d = yaml.safe_load(open(p))
+          off = {"CODE_SIGNING_ALLOWED": "NO", "CODE_SIGNING_REQUIRED": "NO", "CODE_SIGN_IDENTITY": "", "CODE_SIGN_STYLE": "Manual"}
+          def patch(node):
+              st = node.setdefault("settings", {})
+              base = st.setdefault("base", {}) if "base" in st or not any(k in st for k in ("configs",)) else st.setdefault("base", {})
+              base.pop("DEVELOPMENT_TEAM", None)
+              base.update(off)
+          patch(d)
+          for t in (d.get("targets") or {}).values():
+              patch(t)
+          yaml.safe_dump(d, open(p, "w"), sort_keys=False)
           PY
+          cat project.yml
           xcodegen generate
       - name: Build (archiwum)
         # eksport z podpisem się nie uda – to oczekiwane; potrzebne jest samo .xcarchive
