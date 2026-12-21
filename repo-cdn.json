@@ -1,0 +1,18 @@
+{
+  "META": {
+    "repoName": "Axis (CDN)",
+    "repoIcon": "https://raw.githubusercontent.com/antimauer-rgb/Axis/main/public/icon-512.png"
+  },
+  "APPS": [
+    {
+      "name": "Axis",
+      "version": "1.0.0",
+      "icon": "https://raw.githubusercontent.com/antimauer-rgb/Axis/main/public/icon-512.png",
+      "down": "https://cdn.jsdelivr.net/gh/antimauer-rgb/Axis@fc53ae77cb97616868332586ada3f7e37756e4d9/Axis.ipa",
+      "category": "Utilities",
+      "description": "Axis Pilot – telefon jako żyromysz, klawiatura i touchpad do PC",
+      "bundleID": "app.axis.remote",
+      "dev": "toNyCertified"
+    }
+  ]
+}
