@@ -55,6 +55,10 @@ jobs:
         run: npx tauri icon src-tauri/icons/app-icon.png
       - name: Inicjalizacja projektu iOS
         run: npx tauri ios init
+      - name: Ikony iOS ponownie (init nadpisuje je domyślnymi)
+        run: |
+          npx tauri icon src-tauri/icons/app-icon.png
+          find src-tauri/gen/apple -name "AppIcon*" -maxdepth 4 | head
       - name: Wyłącz podpisywanie (ipa bez podpisu – do sideloadingu)
         working-directory: src-tauri/gen/apple
         run: |
