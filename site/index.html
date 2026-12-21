@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXIS – Innovative Remote Control</title>
+  <meta name="description" content="Axis zamienia telefon w pilota do komputera: żyroskop, touchpad, przezroczysta klawiatura, 6 motywów synchronizowanych PC ↔ telefon. Pobierz .exe, .msi, .ipa.">
+  <meta name="theme-color" content="#120a24">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:title" content="AXIS – Innovative Remote Control">
+  <meta property="og:description" content="Telefon jako pilot do komputera. Szkło, żyroskop, motywy.">
+  <meta property="og:image" content="/assets/logo-512.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="segesta">
+  <div class="bg" aria-hidden="true">
+    <div class="bg-img" id="bgimg"></div>
+    <div class="bg-tint"></div>
+    <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>
+    <div class="bg-pattern" id="bgpattern"></div>
+    <img class="bg-emblem" id="bgemblem" alt="" src="/assets/themes/segesta/emblem.svg">
+    <div class="vignette"></div>
+  </div>
+
+  <header class="nav glass" id="nav">
+    <a class="brand" href="#top"><img src="/assets/logo-512.png" alt="Axis"><span>AXIS</span></a>
+    <nav>
+      <a href="#funkcje">Funkcje</a>
+      <a href="#motywy">Motywy</a>
+      <a href="#pobierz">Pobierz</a>
+      <a href="#instalacja">Instalacja</a>
+    </nav>
+    <a class="btn small" href="#pobierz">Pobierz</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <img class="hero-logo reveal" src="/assets/logo-512.png" alt="Logo Axis">
+        <p class="eyebrow reveal">Telefon → pilot do komputera</p>
+        <h1 class="reveal"><span>AXIS</span> – INNOVATIVE<br>REMOTE CONTROL</h1>
+        <p class="lead reveal">Żyroskop zamiast myszy, przezroczysta klawiatura ze szkła, touchpad z gestami i sześć motywów, które zmieniają się jednocześnie na komputerze i w telefonie.</p>
+        <div class="cta reveal">
+          <a class="btn" href="#pobierz">⬇ Pobierz Axis</a>
+          <a class="btn ghost" href="#funkcje">Zobacz funkcje</a>
+        </div>
+        <div class="hero-stats reveal">
+          <div class="glass"><b>6</b><span>motywów</span></div>
+          <div class="glass"><b>&lt;15 ms</b><span>opóźnienie w LAN</span></div>
+          <div class="glass"><b>0</b><span>kont i logowań</span></div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><i></i></div>
+    </section>
+
+    <section id="funkcje" class="section">
+      <h2 class="reveal">Wszystko, czego potrzebuje <em>pilot</em></h2>
+      <p class="sub reveal">Axis Server działa na komputerze, Axis Pilot na telefonie. Parują się PIN‑em raz – potem łączą się same.</p>
+      <div class="grid features">
+        <article class="glass card tilt reveal"><div class="ico">◎</div><h3>Żyroskop</h3><p>Ruch telefonu przesuwa kursor. Celownik środka widoczny na monitorze, recenter jednym dotknięciem, tłumienie drgań, strefa martwa i regulacja czułości.</p></article>
+        <article class="glass card tilt reveal"><div class="ico">▭</div><h3>Touchpad z gestami</h3><p>Ruch jednym palcem, stuknięcie = LPM, dwa palce = scroll i PPM, stuknij‑i‑przeciągnij = drag, osobne kółko przewijania.</p></article>
+        <article class="glass card tilt reveal"><div class="ico">⌨</div><h3>Przezroczysta klawiatura</h3><p>Rozmyte, szklane klawisze z neonowymi krawędziami i akcentami SVG motywu. Ctrl, Alt, Shift, Win, F1–F12, strzałki, media i polskie znaki.</p></article>
+        <article class="glass card tilt reveal"><div class="ico">✦</div><h3>Animacje wszędzie</h3><p>Splash z logo, przejścia slide/fade/scale, sprężyste mikrointerakcje klawiszy i płynna zmiana kolorów motywu.</p></article>
+        <article class="glass card tilt reveal"><div class="ico">⟲</div><h3>Auto‑connect</h3><p>Serwer i telefon zapamiętują się nawzajem. Po uruchomieniu aplikacji łączą się bez wpisywania PIN‑u, nawet gdy zmieni się IP.</p></article>
+        <article class="glass card tilt reveal"><div class="ico">⌁</div><h3>Wybór sieci</h3><p>Wybierz kartę Wi‑Fi lub Ethernet, zobacz IP i port, przełącz tryb LAN / sieć lokalna / zdalnie przez internet. Praca w tle z ikoną w trayu.</p></article>
+      </div>
+    </section>
+
+    <section id="motywy" class="section">
+      <h2 class="reveal">Sześć motywów, <em>jedna synchronizacja</em></h2>
+      <p class="sub reveal">Kliknij, żeby zobaczyć kolory, klawisze i grafiki SVG każdego motywu. W aplikacji zmiana na telefonie od razu zmienia komputer – i odwrotnie.</p>
+      <div class="theme-tabs reveal" id="themeTabs" role="tablist"></div>
+      <div class="theme-stage glass reveal">
+        <div class="theme-info">
+          <h3 id="tName"></h3>
+          <p id="tTag"></p>
+          <div class="swatches" id="tSwatches"></div>
+          <div class="art-row"><img id="tEmblem" alt="" src=""><img id="tExtra" alt="" src=""></div>
+        </div>
+        <div class="kb" id="kb" aria-label="Podgląd przezroczystej klawiatury"></div>
+      </div>
+    </section>
+
+    <section id="pobierz" class="section">
+      <h2 class="reveal">Pobierz <em>Axis</em></h2>
+      <p class="sub reveal">Publiczne pliki, bez logowania. Najnowsza wersja budowana automatycznie przez GitHub Actions.</p>
+      <div class="grid downloads">
+        <article class="glass card dl reveal">
+          <div class="ico big">⊞</div><h3>Windows – instalator</h3><p>Axis Server dla Windows 10/11 (.exe, NSIS).</p>
+          <a class="btn" data-file="Axis-Setup.exe" href="/downloads/Axis-Setup.exe" download>⬇ Axis‑Setup.exe</a>
+        </article>
+        <article class="glass card dl reveal">
+          <div class="ico big">▣</div><h3>Windows – MSI</h3><p>Pakiet .msi do wdrożeń i instalacji cichej.</p>
+          <a class="btn" data-file="Axis.msi" href="/downloads/Axis.msi" download>⬇ Axis.msi</a>
+        </article>
+        <article class="glass card dl reveal">
+          <div class="ico big">▯</div><h3>iPhone / iPad</h3><p>Axis Pilot (.ipa) do sideloadingu – AltStore, Sideloadly, TrollStore, ESign.</p>
+          <a class="btn" data-file="Axis.ipa" href="/downloads/Axis.ipa" download>⬇ Axis.ipa</a>
+        </article>
+      </div>
+      <p class="note reveal">Wersja: <b id="ver">najnowsza</b> · <a id="repoLink" href="https://github.com/antimauer-rgb/Axis">repozytorium na GitHubie</a></p>
+    </section>
+
+    <section id="instalacja" class="section">
+      <h2 class="reveal">Instalacja <em>krok po kroku</em></h2>
+      <div class="grid steps">
+        <article class="glass card reveal">
+          <h3>1. Komputer (Windows)</h3>
+          <ol>
+            <li>Pobierz <b>Axis‑Setup.exe</b> (lub <b>.msi</b>) i uruchom.</li>
+            <li>SmartScreen: kliknij <b>Więcej informacji → Uruchom mimo to</b> (aplikacja nie jest podpisana certyfikatem EV).</li>
+            <li>Axis startuje zminimalizowany – ikona jest na pasku zadań i w trayu.</li>
+            <li>Zezwól na dostęp w Zaporze Windows dla sieci prywatnej.</li>
+          </ol>
+        </article>
+        <article class="glass card reveal">
+          <h3>2. Telefon (iOS – .ipa)</h3>
+          <ol>
+            <li>Pobierz <b>Axis.ipa</b> na komputer lub telefon.</li>
+            <li><b>AltStore / Sideloadly</b>: zaloguj darmowym Apple ID, wskaż plik .ipa – aplikacja ważna 7 dni, odnawia się automatycznie.</li>
+            <li><b>TrollStore</b>: otwórz .ipa w TrollStore → Install (bezterminowo).</li>
+            <li><b>ESign</b>: zaimportuj .ipa, podpisz własnym certyfikatem i zainstaluj.</li>
+            <li>Ustawienia → Ogólne → Zarządzanie VPN i urządzeniem → zaufaj profilowi.</li>
+          </ol>
+        </article>
+        <article class="glass card reveal">
+          <h3>3. Parowanie</h3>
+          <ol>
+            <li>Telefon i komputer w tej samej sieci Wi‑Fi.</li>
+            <li>Otwórz Axis Pilot – komputer pojawi się na liście.</li>
+            <li>Wpisz PIN z zakładki <b>Status</b> w Axis Server (lub adres IP ręcznie).</li>
+            <li>Od teraz łączą się same po uruchomieniu aplikacji.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot glass">
+    <div class="brand"><img src="/assets/logo-512.png" alt=""><span>AXIS</span></div>
+    <p>Innovative Remote Control · <a href="https://github.com/antimauer-rgb/Axis">GitHub</a></p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>

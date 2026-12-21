@@ -1,0 +1,30 @@
+# Axis – strona pobierania (statyczna). Pliki .exe/.msi/.ipa są serwowane przez Netlify jako proxy
+# do brancha `downloads` tego repozytorium (bez GitHub Releases).
+[build]
+  publish = "site"
+  command = "echo 'static site'"
+
+[[redirects]]
+  from = "/downloads/:file"
+  to = "https://raw.githubusercontent.com/antimauer-rgb/Axis/downloads/:file"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=300"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

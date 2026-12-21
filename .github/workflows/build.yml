@@ -1,0 +1,145 @@
+name: Build & publish downloads
+
+# Buduje Axis Server (.exe/.msi), Axis Pilot (.ipa) i opcjonalnie Linux/macOS,
+# a następnie publikuje pliki w branchu `downloads` (BEZ GitHub Releases).
+# Strona Netlify serwuje je pod /downloads/<plik> (patrz netlify.toml).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "README.md", "netlify.toml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "src-tauri -> target" }
+      - run: npm ci
+      - run: npx tauri build --bundles nsis,msi
+      - name: Zbierz pliki
+        shell: bash
+        run: |
+          mkdir -p out
+          cp "$(ls src-tauri/target/release/bundle/nsis/*-setup.exe | head -1)" out/Axis-Setup.exe
+          cp "$(ls src-tauri/target/release/bundle/msi/*.msi | head -1)" out/Axis.msi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out/*, if-no-files-found: error }
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-apple-ios" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "src-tauri -> target" }
+      - run: npm ci
+      - run: brew install xcodegen
+      - name: Ikony iOS (z logo Axis)
+        run: npx tauri icon src-tauri/icons/app-icon.png
+      - name: Inicjalizacja projektu iOS
+        run: npx tauri ios init
+      - name: Wyłącz podpisywanie (ipa bez podpisu – do sideloadingu)
+        working-directory: src-tauri/gen/apple
+        run: |
+          python3 - <<'PY'
+          import re
+          p = "project.yml"
+          s = open(p).read()
+          s = re.sub(r"^\s*DEVELOPMENT_TEAM:.*\n", "", s, flags=re.M)
+          if "CODE_SIGNING_ALLOWED" not in s:
+              s = s.replace("settings:\n", "settings:\n  base:\n    CODE_SIGNING_ALLOWED: \"NO\"\n    CODE_SIGNING_REQUIRED: \"NO\"\n    CODE_SIGN_IDENTITY: \"\"\n", 1) if "base:" not in s.split("settings:",1)[1][:40] else s.replace("base:\n", "base:\n    CODE_SIGNING_ALLOWED: \"NO\"\n    CODE_SIGNING_REQUIRED: \"NO\"\n    CODE_SIGN_IDENTITY: \"\"\n", 1)
+          open(p, "w").write(s)
+          PY
+          xcodegen generate
+      - name: Build (archiwum)
+        # eksport z podpisem się nie uda – to oczekiwane; potrzebne jest samo .xcarchive
+        run: npx tauri ios build --ci --export-method debugging || true
+      - name: Spakuj .ipa (Payload/Axis.app)
+        run: |
+          ARCHIVE=$(find src-tauri/gen/apple -name "*.xcarchive" -maxdepth 4 | head -1)
+          if [ -z "$ARCHIVE" ]; then echo "Brak .xcarchive – build iOS nie powiódł się"; exit 1; fi
+          APP=$(find "$ARCHIVE/Products/Applications" -name "*.app" -maxdepth 1 | head -1)
+          rm -rf Payload out && mkdir -p Payload out
+          cp -R "$APP" Payload/Axis.app
+          zip -qry out/Axis.ipa Payload
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: out/Axis.ipa, if-no-files-found: error }
+
+  extra:
+    # opcjonalnie: Linux i macOS (nie blokuje publikacji)
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "src-tauri -> target" }
+      - if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libssl-dev
+      - run: npm ci
+      - run: npx tauri build
+      - name: Zbierz pliki
+        shell: bash
+        run: |
+          mkdir -p out
+          cp src-tauri/target/release/bundle/appimage/*.AppImage out/Axis-linux.AppImage 2>/dev/null || true
+          cp src-tauri/target/release/bundle/deb/*.deb out/Axis-linux.deb 2>/dev/null || true
+          cp src-tauri/target/release/bundle/dmg/*.dmg out/Axis-macos.dmg 2>/dev/null || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "extra-${{ matrix.os }}", path: out/*, if-no-files-found: ignore }
+
+  publish:
+    needs: [windows, ios, extra]
+    if: ${{ always() && needs.windows.result == 'success' && needs.ios.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Przygotuj branch downloads
+        run: |
+          mkdir -p pub
+          find artifacts -type f -exec cp {} pub/ \;
+          echo "v$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" > pub/version.txt
+          cat > pub/README.md <<'EOF'
+          # Axis – pliki do pobrania
+          Ten branch jest generowany automatycznie przez GitHub Actions. Nie edytuj go ręcznie.
+          Strona pobierania: zobacz README w branchu `main`.
+          EOF
+          ls -la pub
+      - name: Opublikuj (jeden commit, bez rosnącej historii)
+        working-directory: pub
+        run: |
+          git init -b downloads
+          git config user.name "axis-bot"
+          git config user.email "axis-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Axis build ${GITHUB_SHA::7}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin downloads

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="2048" height="2048">
+  <defs>
+    <linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#c9bdff"/><stop offset="0.5" stop-color="#9b86f7"/><stop offset="1" stop-color="#6a52de"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.08" r="0.8"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#e3dbff" stop-opacity="0.45"/></linearGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="232"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <ellipse cx="512" cy="-140" rx="740" ry="480" fill="url(#gloss)"/>
+    <g fill="#08060d">
+      <!-- błyskawice -->
+      <path d="M0 0 L92 74 L52 84 L112 156 L8 108 L42 98 Z" transform="translate(120 400) rotate(-8)"/>
+      <path d="M0 0 L56 44 L30 52 L66 92 L4 64 L26 58 Z" transform="translate(98 560) rotate(-6)"/>
+      <path d="M0 0 L92 74 L52 84 L112 156 L8 108 L42 98 Z" transform="translate(904 400) scale(-1 1) rotate(-8)"/>
+      <path d="M0 0 L56 44 L30 52 L66 92 L4 64 L26 58 Z" transform="translate(926 560) scale(-1 1) rotate(-6)"/>
+      <!-- gremlin: głowa + uszy -->
+      <g transform="translate(0 -64)">
+        <path d="M300 392 C 214 340 140 250 96 120 C 222 140 330 214 384 292 Z"/>
+        <path d="M724 392 C 810 340 884 250 928 120 C 802 140 694 214 640 292 Z"/>
+        <path d="M512 236 C 712 236 800 372 780 520 C 760 660 650 722 512 722 C 374 722 264 660 244 520 C 224 372 312 236 512 236 Z"/>
+      </g>
+      <!-- napis -->
+      <path d="M0 120 L38 0 H68 L104 120 H74 L68 94 H40 L32 120 Z M47 68 H62 L54 32 Z" fill-rule="evenodd" transform="translate(230 800) rotate(-7) skewX(-10) scale(1.22 1.05)"/>
+    <path d="M0 0 H32 L52 40 L72 0 H104 L70 60 L104 120 H72 L52 80 L32 120 H0 L36 60 Z" fill-rule="evenodd" transform="translate(372 784) rotate(-2.5) skewX(-10) scale(1.22 1.05)"/>
+    <path d="M26 2 L78 0 L74 120 L30 118 Z" fill-rule="evenodd" transform="translate(514 784) rotate(2.5) skewX(-10) scale(1.22 1.05)"/>
+    <path d="M6 0 H100 V34 H38 V44 H100 V120 H4 V86 H66 V76 H6 Z" fill-rule="evenodd" transform="translate(654 800) rotate(7) skewX(-10) scale(1.22 1.05)"/>
+    
+      <!-- kreski ozdobne -->
+      <path d="M150 800 L196 790 L202 810 L156 820 Z M130 842 L168 834 L172 848 L134 856 Z"/>
+      <path d="M874 800 L828 790 L822 810 L868 820 Z M894 842 L856 834 L852 848 L890 856 Z"/>
+    </g>
+    <g transform="translate(0 -64)" fill="#ffffff">
+      <!-- wielkie oko -->
+      <path d="M352 520 C 372 440 480 418 548 478 C 546 560 452 598 372 566 C 358 556 354 540 352 520 Z"/>
+      <!-- małe oko -->
+      <path d="M598 540 C 622 506 686 502 712 520 C 704 560 644 574 610 566 C 600 560 598 552 598 540 Z"/>
+      <!-- paszcza z kłami -->
+      <path d="M392 636 L 426 684 L 458 640 L 490 694 L 522 640 L 554 694 L 586 640 L 618 684 L 652 636 C 610 740 434 740 392 636 Z"/>
+    </g>
+    <g transform="translate(0 -64)" fill="#08060d">
+      <!-- szczelinowa źrenica -->
+      <ellipse cx="462" cy="512" rx="20" ry="46" transform="rotate(14 462 512)"/>
+      <ellipse cx="656" cy="538" rx="12" ry="22" transform="rotate(16 656 538)"/>
+      <!-- brwi -->
+      <path d="M330 440 L 560 474 L 560 432 L 346 396 Z"/>
+      <path d="M580 500 L 730 484 L 728 452 L 592 466 Z" opacity="0"/>
+    </g>
+  </g>
+  <rect x="3" y="3" width="1018" height="1018" rx="229" fill="none" stroke="url(#rim)" stroke-width="6"/>
+</svg>

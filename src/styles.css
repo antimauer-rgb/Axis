@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kolory motywu są rejestrowane, dzięki czemu zmiana motywu płynnie je animuje (gradienty, poświaty, klawisze). */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b48cff; }
+@property --accent2 { syntax: "<color>"; inherits: true; initial-value: #ffb347; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #ff6fa5; }
+@property --tint-a { syntax: "<color>"; inherits: true; initial-value: #5b2bd0; }
+@property --tint-b { syntax: "<color>"; inherits: true; initial-value: #ff6fa5; }
+@property --tint-c { syntax: "<color>"; inherits: true; initial-value: #ffb347; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: rgba(34, 18, 66, 0.42); }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgba(214, 190, 255, 0.28); }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #f6f0ff; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #b9a9d9; }
+@property --key-bg { syntax: "<color>"; inherits: true; initial-value: rgba(190, 160, 255, 0.16); }
+@property --key-border { syntax: "<color>"; inherits: true; initial-value: rgba(230, 210, 255, 0.45); }
+@property --key-glow { syntax: "<color>"; inherits: true; initial-value: rgba(255, 111, 165, 0.35); }
+@property --dim { syntax: "<color>"; inherits: true; initial-value: rgba(14, 6, 30, 0.55); }
+
+:root {
+  transition: --accent 0.9s ease, --accent2 0.9s ease, --glow 0.9s ease, --tint-a 0.9s ease, --tint-b 0.9s ease,
+    --tint-c 0.9s ease, --panel 0.9s ease, --border 0.9s ease, --text 0.9s ease, --muted 0.9s ease,
+    --key-bg 0.9s ease, --key-border 0.9s ease, --key-glow 0.9s ease, --dim 0.9s ease;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: #0c0618;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+body.overlay-mode { background: transparent !important; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; }
+input { font: inherit; color: inherit; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 8px; }
+
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* ===== Szkło ===== */
+.glass {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 100%, white 4%), var(--panel));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 28px -10px var(--glow);
+  border-radius: 22px;
+}
+.glass-sm { border-radius: 14px; }
+.glass-hover { transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s, border-color 0.25s; }
+.glass-hover:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 14px 44px rgba(0,0,0,.4), 0 0 34px -6px var(--glow), inset 0 1px 0 rgba(255,255,255,.22); }
+
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border-radius: 14px; font-weight: 600; letter-spacing: .01em;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, transparent), color-mix(in srgb, var(--accent2) 70%, transparent));
+  color: #120a24; border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 6px 24px -6px var(--glow), inset 0 1px 0 rgba(255,255,255,.5);
+  transition: transform .15s, filter .2s, box-shadow .2s; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); box-shadow: 0 8px 30px -4px var(--glow), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn:active { transform: scale(.96); }
+.btn-ghost {
+  background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--text);
+  border: 1px solid var(--border); box-shadow: none; backdrop-filter: blur(12px);
+}
+.btn-danger { background: linear-gradient(135deg, #ff5a6e, #c4143a); color: white; }
+
+.input {
+  width: 100%; padding: 10px 14px; border-radius: 12px; outline: none;
+  background: rgba(0,0,0,.28); border: 1px solid var(--border); color: var(--text);
+  transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 25%, rgba(0,0,0,.4)); outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--accent)); box-shadow: 0 0 14px var(--glow); border: 1px solid rgba(255,255,255,.6); }
+
+/* ===== Klawisze – przezroczyste, rozmyte, z akcentem SVG motywu ===== */
+.key {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  min-width: 0; height: 100%; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text);
+  background: linear-gradient(160deg, rgba(255,255,255,.2), var(--key-bg) 45%, rgba(0,0,0,.08));
+  border: 1px solid var(--key-border);
+  backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 14px -2px var(--key-glow), 0 4px 10px rgba(0,0,0,.25);
+  transition: transform .09s ease-out, box-shadow .2s, background .25s;
+  touch-action: manipulation; text-shadow: 0 1px 6px rgba(0,0,0,.45);
+}
+.key::after {
+  content: ""; position: absolute; right: 3px; top: 3px; width: 13px; height: 13px; opacity: .6;
+  background: var(--accent); -webkit-mask: var(--accent-url) no-repeat center / contain; mask: var(--accent-url) no-repeat center / contain;
+  pointer-events: none; transition: opacity .2s;
+}
+.key::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .15s;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 70%, white) 0%, transparent 70%);
+}
+.key.pressed, .key:active { transform: scale(.92); box-shadow: inset 0 0 18px var(--glow), 0 0 22px 0 var(--glow); }
+.key.pressed::before, .key:active::before { opacity: .55; }
+.key.pressed::after, .key:active::after { opacity: 1; }
+.key.latched { border-color: var(--accent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--key-bg)); box-shadow: inset 0 0 14px var(--glow), 0 0 18px -2px var(--glow); }
+
+/* ===== Animacje ===== */
+@keyframes drift { 0% { transform: translate3d(-4%, -2%, 0) scale(1); } 50% { transform: translate3d(5%, 3%, 0) scale(1.12); } 100% { transform: translate3d(-4%, -2%, 0) scale(1); } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes glitch { 0%,92%,100% { transform: translate(0); } 93% { transform: translate(-3px, 1px); } 95% { transform: translate(3px, -1px); } 97% { transform: translate(-2px, 0); } }
+.mist { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: drift 18s ease-in-out infinite; will-change: transform; }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+.shimmer-bar { background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+html[data-theme="cyberneon"] .glitch { animation: glitch 4s infinite; }
+.dot-online { background: #4dffb0; box-shadow: 0 0 10px #4dffb0; }
+.dot-off { background: #ff6a7a; box-shadow: 0 0 10px #ff6a7a; }
+.dot-wait { background: #ffd34d; box-shadow: 0 0 10px #ffd34d; animation: blink 1s infinite; }
+
+@media (prefers-reduced-motion: reduce) { .mist, .spin-slow { animation: none; } }
